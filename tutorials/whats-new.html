@@ -36,7 +36,7 @@
     <div>
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a> / What's new</p>
     <h1>What's new</h1>
-    <p class="lead">The changes in each recent release, from 0.5 to 0.12.4.</p>
+    <p class="lead">The changes in each recent release, from 0.5 to 0.13.1.</p>
     </div>
   </div>
 </div>
@@ -58,6 +58,37 @@
   </nav>
   <article>
     <div class="note"><p>New: installers for Windows, macOS and Linux on the <a href="../download.html">Download</a> page. Update with <code>pip install --upgrade opennmr</code>, or from <strong>Settings ▸ Updates</strong> inside the app (see <a href="../functions/open.html#settings">Open ▸ Settings</a>).</p></div>
+
+    <h2>0.13.0 to 0.13.1 <small>(3 December 2026)</small></h2>
+    <p><strong>Compare 2D overlays and panels now follow Plot Style, and their projections can be styled.</strong></p>
+    <ul>
+      <li><strong>Contour line width and colour now reach Compare.</strong> Changing <strong>Contour line width</strong> or <strong>Contour colour</strong> in Plot Style, or a series colour or the colour map, used to leave a Compare overlay or a set of side-by-side panels looking as it was. They now redraw at once and keep your zoom. In an overlay each spectrum keeps its own colour, so <strong>Contour colour</strong> applies to side-by-side panels only; to recolour an overlay, change that spectrum's colour under the series colours.</li>
+      <li><strong>Lines on this plot lists the contours.</strong> Each spectrum of a 2D overlay (and each side-by-side panel) has a line named after it, and its width and style set that spectrum's contours. <strong>Scale all line widths</strong> reaches them too, and a width you type for one spectrum survives a later change of contour width.</li>
+      <li><strong>Projections on an overlay take the same styling as a single 2D.</strong> Each spectrum's strip trace is drawn in its contour colour. Right-click a strip ▸ <strong>Projection Style…</strong> to set the line width and style, the size, or to hide it. A colour chosen there is used for every trace; leave it on Default to keep each spectrum's own. Side-by-side panels' projections can be styled the same way, and overlay projections are kept when the plot is redrawn.</li>
+      <li><strong>In a notebook</strong>, <code>nmr.NMR2D_overlay_plot</code> gains <code>contour_linewidth</code>, <code>show_projections</code>, <code>projection_size</code>, <code>projection_pad</code> and <code>projection_style</code> (<code>{"f1": {...}, "f2": {...}}</code> with <code>color</code>, <code>linewidth</code>, <code>linestyle</code>, <code>size</code>, <code>visible</code>). See <a href="../functions/compare.html">Compare</a>.</li>
+    </ul>
+
+    <h2>0.12.6 to 0.13.0 <small>(2 December 2026)</small></h2>
+    <p><strong>Uninstall openNMR from inside openNMR.</strong></p>
+    <ul>
+      <li><strong>Settings ▸ Updates ▸ Uninstall openNMR…</strong> (or <code>python -m opennmr.uninstall</code>, or <code>nmr.uninstall_opennmr()</code> in a notebook) removes openNMR from the computer. It shows what will go and what will stay, and asks before it does anything. The Windows app is removed with its uninstaller, the macOS app is moved to the Trash, the Linux AppImage is deleted, and a pip install is removed with <code>pip uninstall</code> (a source folder is only unlinked, never deleted).</li>
+      <li>Your settings, saved plot styles and calibrations are <strong>kept</strong> unless you tick <strong>Also delete my settings, plot styles and calibrations</strong>, so a later reinstall picks up where you left off. Your spectra, saved states and exported figures are never touched. If anything fails, nothing further is removed, and the reason is written to a log in your temporary folder.</li>
+      <li>TopSpin's toolbar button is a separate file inside TopSpin: remove it first with <code>opennmr-topspin-install --uninstall</code>. See <a href="../functions/open.html#settings">Open ▸ Settings</a>.</li>
+    </ul>
+
+    <h2>0.12.5 to 0.12.6 <small>(26 November 2026)</small></h2>
+    <p><strong>Anisotropic motion in Dynamics: tensors that rotate about several axes.</strong></p>
+    <ul>
+      <li><strong>Rotation axes.</strong> The anisotropic-motion set-up now has a table of rotation axes, one row per axis, each with its own number of positions, step, sense of rotation and rate. A tensor can rotate about one axis or several, and the CSA and dipolar axes are placed relative to rotation axis 1.</li>
+      <li><strong>Arcs as well as rings.</strong> Give a step smaller than 360°/<em>n</em> and the positions form an open arc (a libration or a wobble), where hops stop at the ends instead of closing the ring. One-way hops need a closed ring.</li>
+      <li><strong>In a notebook</strong>, <code>nmr.interaction_site(...)</code> builds a site from its CSA, quadrupolar and dipolar tensors directly, <code>nmr.rotation_model(sites, axes)</code> is the counterpart of the table, and <code>ring_jump(..., step_deg=...)</code> makes an arc.</li>
+    </ul>
+
+    <h2>0.12.4 to 0.12.5 <small>(25 November 2026)</small></h2>
+    <p><strong>Clearer pseudo-2D fitting.</strong></p>
+    <ul>
+      <li><strong>Exporting a fit to a pseudo-2D is optional.</strong> It only lets you view the fit against the data. <strong>Dynamics ▸ Fit Curve</strong> does not need it, and the on-screen instructions now say so. If you run Fit Curve on an exported fit series, which shows the fitted lineshapes but not the per-site areas, it uses the per-slice fit of the spectrum it was exported from.</li>
+    </ul>
 
     <h2>0.12.3 to 0.12.4 <small>(23 November 2026)</small></h2>
     <p><strong>A shear that agrees with TopSpin, clearer Compare overlays of 2D spectra, a more prominent integration button, rescaling in Plot other data, and a CSV reader that copes with Dynamics exports.</strong></p>
