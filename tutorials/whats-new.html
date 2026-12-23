@@ -36,7 +36,7 @@
     <div>
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a> / What's new</p>
     <h1>What's new</h1>
-    <p class="lead">The changes in each recent release, from 0.5 to 0.13.1.</p>
+    <p class="lead">The changes in each recent release, from 0.5 to 0.15.0.</p>
     </div>
   </div>
 </div>
@@ -58,6 +58,30 @@
   </nav>
   <article>
     <div class="note"><p>New: installers for Windows, macOS and Linux on the <a href="../download.html">Download</a> page. Update with <code>pip install --upgrade opennmr</code>, or from <strong>Settings ▸ Updates</strong> inside the app (see <a href="../functions/open.html#settings">Open ▸ Settings</a>).</p></div>
+
+    <h2>0.14.0 to 0.15.0 <small>(23 December 2026)</small></h2>
+    <p><strong>Custom Workflows, and a round of corrections to fitting.</strong> Some numbers differ slightly from earlier versions; see the list below.</p>
+    <ul>
+      <li><strong><a href="../functions/apply.html#workflows">Custom Workflows</a></strong> (<strong>Apply</strong>): a saved, editable list of steps (processing, slicing, integrating, fitting, fitting across spectra) run on any of your open experiments, with one results table and a plain-language log. The same engine runs in a notebook.</li>
+      <li><strong>The baseline is fitted with the peaks</strong> by default, so its uncertainty is part of every error quoted. You can still fix it at the estimate or use none.</li>
+      <li><strong>Negative peak intensities</strong> are now an option, off by default, with a warning. A peak that fits no higher than the noise is reported as absent or inverted.</li>
+      <li><strong>Inversion recovery</strong> and the other recovery-from-inversion models leave out slices where a positive-only fit found no peak, and say so. Allowing negative intensities uses every point instead.</li>
+      <li><strong>Combined fits</strong> that leave residuals well above the noise retry from perturbed starting values, and warn if the result may still be a local minimum.</li>
+      <li><strong>Reduced χ²</strong> is measured against the noise in the data, so a value near 1 means the model fits to the noise.</li>
+      <li><strong>Frequency axes</strong> now step by the spectral width divided by the number of points, as TopSpin does. Shift values can differ from earlier versions by up to about one digital point.</li>
+      <li>Region limits of 100 and above can keep <strong>more significant figures</strong> (4 to 8).</li>
+      <li><strong>Shearing</strong> handles the reversed F1 axis of Spinsolve 2D data, and repeated shears.</li>
+    </ul>
+
+    <h2>0.13.1 to 0.14.0 <small>(11 December 2026)</small></h2>
+    <p><strong>Keep the facts about a sample with its data, and start fits more easily.</strong></p>
+    <ul>
+      <li><strong><a href="../functions/open.html#sample-info">Sample information</a></strong> (<kbd>Ctrl</kbd>+<kbd>J</kbd>): a small table of names and values for each experiment, which can be copied between experiments and is shown in Compare.</li>
+      <li><strong>Equation library</strong> in Dynamics: ready-made kinetic, transport, binding and temperature-dependence equations, which you can edit before fitting.</li>
+      <li><strong>Start From…</strong> at the top of the fit sections: show the fit already made on this dataset, start a new one, or start from another dataset's fit.</li>
+      <li><strong>Custom equations</strong> are read more forgivingly: <code>^</code> means power, <code>2x</code> means <code>2*x</code>, and names such as <code>beta</code> or <code>gamma</code> are ordinary parameters.</li>
+      <li><kbd>F5</kbd> refreshes the list of experiments.</li>
+    </ul>
 
     <h2>0.13.0 to 0.13.1 <small>(3 December 2026)</small></h2>
     <p><strong>Compare 2D overlays and panels now follow Plot Style, and their projections can be styled.</strong></p>

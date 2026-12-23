@@ -60,8 +60,9 @@
   <article>
 
 <h2>What it does</h2>
-<p>Apply holds methods built around a specific kind of experiment rather than a general step in the workflow. At present there are four sections:</p>
+<p>Apply holds methods built around a specific kind of experiment rather than a general step in the workflow. At present there are five sections:</p>
 <ul>
+  <li><strong><a href="#workflows">Custom Workflows</a></strong> runs a saved list of processing and fitting steps on any of your open experiments.</li>
   <li><strong>eNMR</strong> measures electrophoretic mobility by fitting the phase of a resonance against the applied voltage.</li>
   <li><strong>Imaging</strong> turns the spectrum's frequency axis into a real position axis (in mm) once you tell openNMR the gradient strength, and supports T<sub>2</sub> measurement by integration across an imaging series.</li>
   <li><strong>Electrochemistry</strong> draws a battery's voltage curve beside the spectra recorded during cycling (operando), spectra of samples stopped at chosen voltages (ex situ), or values fitted from your spectra, with a crosshair that follows between the two.</li>
@@ -117,6 +118,22 @@
   <li>Add more datasets (files, pasted tables, typed lists, or a Dynamics curve fit) and set each one's chart type, error bars, colour column and <strong>Multiply by</strong> factors for x, y and z.</li>
   <li>Click <strong>Plot</strong>. Fonts, colours, markers and axes are in Plot Style, as for every other plot. In a notebook the same plot is <code>nmr.other_plot.plot_other_data(data, x, y, kind="scatter")</code>, and <strong>Copy Notebook Code</strong> gives you the call.</li>
 </ol>
+
+<h2 id="workflows">Custom Workflows</h2>
+<p>A workflow is a named list of the steps you would otherwise repeat by hand on each spectrum. Open <strong>Apply ▸ Custom Workflows</strong>.</p>
+<ol class="cards">
+  <li>Add steps with <strong>+</strong>, or start <strong>From example…</strong>. Double-click a step to edit it; untick it to skip it; use <strong>▲ ▼</strong> to reorder.</li>
+  <li>Under <strong>Apply to these open experiments</strong>, tick the spectra.</li>
+  <li>Click <strong>Run workflow</strong>. Choose a table under <strong>Result</strong>, then <strong>Copy</strong> it or <strong>Save CSV…</strong>. <strong>Save log…</strong> records every step in plain words.</li>
+</ol>
+<dl class="controls">
+  <dt>Processing steps</dt><dd>Line broadening, apodisation window, zero-fill, truncation, phase, autophase, align echo, baseline correction, VOCS and CPMG echo co-addition, and extracting a slice of a pseudo-2D.</dd>
+  <dt>Analysis steps</dt><dd>Integrate regions, fit peaks or solid-state sites, integrate or fit a whole series and fit a curve to it, fit across spectra (at least three), and sum VOCS spectra.</dd>
+  <dt>Save</dt><dd>Keeps the workflow under its name, to load again later.</dd>
+  <dt>Add the processed spectra to Open experiments</dt><dd>Adds each changed spectrum as a new entry. The originals are not altered.</dd>
+  <dt>In a notebook</dt><dd><code>from opennmr.notebook import workflows as wf</code>, then build a <code>wf.Workflow</code> and <code>run_many</code> it on your spectra.</dd>
+</dl>
+<p>Each spectrum is re-processed from its raw data, so processing steps cannot be applied to processed-only or simulated data. The run for that spectrum stops and says why.</p>
 
 <h2>Options and controls</h2>
 <dl class="controls">
