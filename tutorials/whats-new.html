@@ -36,7 +36,7 @@
     <div>
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a> / What's new</p>
     <h1>What's new</h1>
-    <p class="lead">The changes in each recent release, from 0.5 to 0.15.0.</p>
+    <p class="lead">The changes in each recent release, from 0.5 to 0.15.1.</p>
     </div>
   </div>
 </div>
@@ -58,6 +58,19 @@
   </nav>
   <article>
     <div class="note"><p>New: installers for Windows, macOS and Linux on the <a href="../download.html">Download</a> page. Update with <code>pip install --upgrade opennmr</code>, or from <strong>Settings ▸ Updates</strong> inside the app (see <a href="../functions/open.html#settings">Open ▸ Settings</a>).</p></div>
+
+    <h2>0.15.0 to 0.15.1 <small>(1 January 2027)</small></h2>
+    <p><strong>Corrections to fitted areas, normalisation and the reading of processed data.</strong> Some numbers differ from earlier versions, so compare with care.</p>
+    <ul>
+      <li><strong>Fitted peak areas are for the whole line</strong>, including any part outside the fit window. This also applies to CSA and J-coupling areas, and to Solid-state NMR site areas in multi-spectrum and series fits. Areas of broad lines, or lines near the edge of the window, are larger than before.</li>
+      <li><strong>Area uncertainties</strong> allow for the correlations between the fitted parameters.</li>
+      <li><strong>Processed Bruker data</strong> are read using the byte order, data type and intensity exponent recorded with them. A missing imaginary spectrum is reported, and a ppm range that holds no data is an error.</li>
+      <li><strong>Normalised spectra</strong> from the notebook import functions are divided by the largest absolute value, so zero stays at zero and negative peaks stay negative.</li>
+      <li><strong>Decimal commas in fit ranges</strong> are refused. Previously <code>1,5</code> could be read as two limits, so write <code>1.5</code>.</li>
+      <li><strong>Relaxation fits:</strong> a zero or missing uncertainty is replaced by the median of the others, with a warning, instead of switching off the weighting.</li>
+      <li><strong>Missing fonts</strong> are swapped for an installed one, with a single warning.</li>
+      <li><strong>Notebook users:</strong> <code>fit_spectrum</code> in <code>opennmr.processing.fitting</code> with <code>use_normalised=True</code> now returns amplitudes, baseline and covariance in the units of the data. Remove any rescaling of your own.</li>
+    </ul>
 
     <h2>0.14.0 to 0.15.0 <small>(23 December 2026)</small></h2>
     <p><strong>Custom Workflows, and a round of corrections to fitting.</strong> Some numbers differ slightly from earlier versions; see the list below.</p>
